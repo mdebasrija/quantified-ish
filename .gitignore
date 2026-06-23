@@ -1,0 +1,19 @@
+# virtual environment
+
+.venv/
+
+# raw Samsung export
+
+data/raw/
+
+# sqlite databases
+
+database/*.db
+
+# python cache
+
+__pycache__/
+
+# notebooks
+
+.ipynb_checkpoints/
