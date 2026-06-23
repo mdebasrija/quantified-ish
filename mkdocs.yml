@@ -1,0 +1,28 @@
+site_name: Quantified-ish
+
+theme:
+  name: material
+
+nav:
+  - Home: index.md
+
+  - Getting the Data:
+      - The Export: the-export.md
+      - The First Import: first-import.md
+      - The Ghost Column and the Fix: ghost-column.md
+
+  - Building the Dataset:
+      - Heartbeats: heartbeats.md
+      - Sleep: sleep.md
+      - Stress: stress.md
+      - Activity: activity.md
+
+  - Questions:
+      - Do I Sleep Worse Than I Think?: sleep-question.md
+      - Can Stress Be Seen?: stress-question.md
+      - When Was I Healthiest?: healthiest.md
+      - What Did the Watch Miss?: watch-missed.md
+
+  - Behind the Scenes:
+      - Import Pipeline: import-pipeline.md
+      - SQLite Schema: sqlite-schema.md

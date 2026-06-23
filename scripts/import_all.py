@@ -2,51 +2,50 @@ import pandas as pd
 import sqlite3
 from pathlib import Path
 
+RAW = Path("data/raw")
+DB = "database/shealth.db"
 
-from pathlib import Path
-
-BASE = Path(__file__).resolve().parent.parent
-
-RAW = BASE / "data" / "raw"
-DB = BASE / "database" / "shealth.db"
-
-print("BASE =", BASE)
-print("RAW =", RAW)
-print("RAW exists =", RAW.exists())
-
-with open(next(RAW.glob("*heart_rate*.csv"))) as fh:
-    for i, line in enumerate(fh):
-        print(i, line[:120])
-        if i > 3: break
-
-conn = sqlite3.connect(DB)
 print("RAW exists:", RAW.exists())
 
-for f in RAW.glob("*.csv"):
+conn = sqlite3.connect(DB)
 
-    table = f.stem.split(".2026")[0]
-    table = table.replace(".", "_")
+for f in sorted(RAW.glob("*.csv")):
 
-    print(f"Importing {table}")
+    print("\n----------------------")
+    print("Importing:", f.name)
 
     try:
 
         df = pd.read_csv(
             f,
             skiprows=1,
-            low_memory=False
+            engine="python",
+            index_col=False
         )
 
+        table_name = f.stem.split(".2026")[0]
+
+        table_name = table_name.replace(".", "_")
+
+        print("Table:", table_name)
+
+        print("Rows:", len(df))
+
         df.to_sql(
-            table,
+            table_name,
             conn,
             if_exists="replace",
             index=False
         )
 
+        print("Imported")
+
     except Exception as e:
 
-        print(f)
+        print("Failed")
+
         print(e)
 
 conn.close()
+
+print("\nDone.")
